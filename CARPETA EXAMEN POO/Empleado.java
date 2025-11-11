@@ -8,7 +8,7 @@ public class Empleado {
     public Empleado(String dni, String nombre, double salarioBase) {
         this.dni = dni;
         this.nombre = nombre;
-        this.salarioBase = salarioBase;
+        setSalarioBase(salarioBase);
         contadorEmpleados++;
     }
 
@@ -39,7 +39,11 @@ public class Empleado {
 
 
     public void setSalarioBase(double salarioBase) {
-        this.salarioBase = salarioBase;
+        if (salarioBase > 0) {
+            this.salarioBase = salarioBase;
+        } else {
+            this.salarioBase = 460;
+        }
     }
 
 
